@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me — Phạm Phan Nhật Lâm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0a2540;
+            --navy-mid: #0f3460;
+            --blue: #1a6eb5;
+            --blue-light: #3b9ede;
+            --accent: #e8a838;
+            --cream: #fafaf7;
+            --white: #ffffff;
+            --gray-50: #f8f9fc;
+            --gray-100: #eef0f5;
+            --gray-300: #c4c9d8;
+            --gray-500: #7a8399;
+            --gray-700: #3d4460;
+            --text: #1a1f36;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .header-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 32px; height: 72px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo-wrap { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 38px; height: 38px; object-fit: contain; }
+        .logo-text { font-size: 15px; font-weight: 600; color: var(--navy); }
+
+        nav { display: flex; align-items: center; gap: 36px; }
+        nav a {
+            font-size: 13px; font-weight: 500; color: var(--gray-500);
+            text-decoration: none; transition: color 0.2s; padding-bottom: 3px;
+        }
+        nav a:hover { color: var(--navy); }
+        nav a.active { color: var(--blue); border-bottom: 2px solid var(--blue); font-weight: 600; }
+
+        /* PAGE WRAPPER */
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 72px 32px 96px;
+        }
+
+        /* INTRO SECTION */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 72px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .intro-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eff6ff;
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid #bfdbfe;
+            margin-bottom: 24px;
+        }
+
+        .intro-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(32px, 4vw, 50px);
+            line-height: 1.15;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+
+        .intro-title em { font-style: italic; color: var(--blue); }
+
+        .intro-text {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.85;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .contact-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray-700);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        /* PHOTO CARD */
+        .photo-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .photo-card {
+            position: relative;
+            width: 300px;
+            height: 380px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(10,37,64,0.18);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* decorative ring */
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--blue), var(--accent));
+            z-index: -1;
+        }
+
+        .photo-tag {
+            position: absolute;
+            background: white;
+            border: 1px solid var(--gray-100);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-700);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .photo-tag.top { top: -14px; right: -20px; }
+        .photo-tag.bottom { bottom: -14px; left: -20px; }
+
+        /* TWO-COL SECTION */
+        .two-col {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* CARDS */
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+        }
+
+        .panel-dark {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 36px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 28px;
+            letter-spacing: -0.2px;
+        }
+
+        .panel-heading-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .skill-group h4 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 14px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--gray-500);
+            font-weight: 300;
+            line-height: 1.55;
+        }
+
+        .skill-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-50);
+        }
+
+        .tag {
+            background: var(--gray-50);
+            color: var(--gray-500);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        /* HOBBY ITEMS */
+        .hobby-item { margin-bottom: 24px; }
+        .hobby-item:last-child { margin-bottom: 0; }
+
+        .hobby-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .hobby-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.65;
+            font-weight: 300;
+            padding-left: 22px;
+        }
+
+        /* GOALS */
+        .goals-panel {
+            background: linear-gradient(135deg, var(--blue) 0%, #1557a0 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goals-panel::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .goals-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; left: 40%;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .goals-heading {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .goal-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .goal-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            color: rgba(255,255,255,0.2);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .goal-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        /* QUOTE */
+        .quote-section {
+            text-align: center;
+            padding: 64px 32px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .quote-mark {
+            font-family: 'DM Serif Display', serif;
+            font-size: 72px;
+            color: var(--blue);
+            line-height: 0.5;
+            display: block;
+            margin-bottom: 24px;
+            opacity: 0.4;
+        }
+
+        .quote-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-style: italic;
+            color: var(--navy);
+            max-width: 720px;
+            margin: 0 auto 20px;
+            line-height: 1.55;
+        }
+
+        .quote-author {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gray-300);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto;
+            padding: 28px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px;
+        }
+
+        .footer-bottom span b { color: rgba(255,255,255,0.7); }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.2s;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro { animation: fadeUp 0.6s ease both; }
+
+        @media (max-width: 960px) {
+            .intro { grid-template-columns: 1fr; gap: 48px; }
+            .photo-wrap { justify-content: flex-start; order: -1; }
+            .two-col { grid-template-columns: 1fr; }
+            .goals-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            nav { display: none; }
+            .page { padding: 48px 20px; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <img src="Logo_HUET.svg.png" alt="VNU-UET" class="logo-img">
+                <span class="logo-text">Phạm Phan Nhật Lâm · 25021841</span>
+            </div>
+            <nav>
+                <a href="#" class="active">About me</a>
+                <a href="PhamPhanNhatLam.html">Projects</a>
+                <a href="conclusion.html">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page">
+
+        <!-- INTRO -->
+        <div class="intro">
+            <div>
+                <div class="intro-badge">💻 Computer Science Student & Tech Enthusiast</div>
+                <h1 class="intro-title">
+                    Bridging Jurisprudence<br>with <em>Artificial Intelligence</em>
+                </h1>
+                <p class="intro-text">
+                    Chào bạn! Mình là Phạm Phan Nhật Lâm, sinh viên trường Công nghệ với niềm đam mê mãnh liệt trong việc tìm hiểu cách công nghệ, đặc biệt là Trí tuệ nhân tạo (AI), đang tái định hình hệ thống pháp lý hiện đại. Mình hướng đến việc trở thành một chuyên gia lĩnh vực công nghệ số có khả năng ứng dụng công nghệ để tối ưu hóa quy trình làm việc.
+                </p>
+                <div class="contact-chips">
+                    <div class="chip">✉️ phamlam161127@gmail.com</div>
+                    <div class="chip">📍 Hanoi, Vietnam</div>
+                </div>
+            </div>
+            <div class="photo-wrap">
+                <div class="photo-card">
+                    <img src="me.jpg" alt="Phạm Phan Nhật Lâm">
+                </div>
+                <div class="photo-tag top">💻 AI Analysis</div>
+                <div class="photo-tag bottom">🤖 AI Ethics</div>
+            </div>
+        </div>
+
+        <!-- SKILLS + HOBBIES -->
+        <div class="two-col" style="margin-bottom: 24px;">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div class="panel-heading-icon">📈</div>
+                    Thế mạnh & Kỹ năng
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h4>Tư duy & Thái độ</h4>
+                        <div class="skill-item">
+                            <div class="skill-check">✓</div>
+                            <span>Ham học hỏi, luôn cập nhật kiến thức mới</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-check">✓</div>
+                            <span>Khả năng nghiên cứu và phân tích độc lập</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4>Công cụ & Thực tiễn</h4>
+                        <div class="skill-item">
+                            <div class="skill-check">✓</div>
+                            <span>Thành thạo tin học văn phòng (Office 365)</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-check">✓</div>
+                            <span>Kỹ năng áp dụng kiến thức công nghệ vào thực tế</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tags">
+                    <span class="tag">Research</span>
+                    <span class="tag">Public Speaking</span>
+                    <span class="tag">AI Analysis</span>
+                    <span class="tag">Data Literacy</span>
+                </div>
+            </div>
+
+            <div class="panel-dark">
+                <div style="font-size:14px; font-weight:700; color:white; margin-bottom:24px; letter-spacing:-0.2px;">Sở thích cá nhân</div>
+                <div class="hobby-item">
+                    <div class="hobby-label">⚡ Thể thao</div>
+                    <p class="hobby-text">Rèn luyện thể chất giúp mình giữ được tinh thần minh mẫn và tính kỷ luật cao trong học tập.</p>
+                </div>
+                <div class="hobby-item">
+                    <div class="hobby-label">🔬 Công nghệ</div>
+                    <p class="hobby-text">Khám phá các thiết bị thông minh và phần mềm mới để tối ưu hóa cuộc sống hàng ngày.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GOALS -->
+        <div class="goals-panel">
+            <h2 class="goals-heading">Mục tiêu học tập</h2>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-num">01</div>
+                    <p class="goal-text">Nâng cao kỹ năng Digital Skills ứng dụng trong ngành Khoa học Máy tính.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-num">02</div>
+                    <p class="goal-text">Nghiên cứu sâu về đạo đức AI và công nghệ.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-num">03</div>
+                    <p class="goal-text">Hoàn thiện kỹ năng ngoại ngữ chuyên ngành (Tiếng Anh).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="quote-section">
+            <span class="quote-mark">"</span>
+            <p class="quote-text">
+                Code chỉ là công cụ để máy tính hiểu, giải bài toán của thế giới thực bằng tư duy thuật toán mới là nghệ thuật của một kỹ sư công nghệ.
+            </p>
+            <span class="quote-author">Phạm Phan Nhật Lâm — 25021841</span>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <span><b>Phạm Phan Nhật Lâm</b> · © 2024 VNU-UET Digital Skills Portfolio</span>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

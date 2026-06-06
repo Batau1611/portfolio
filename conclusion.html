@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusion — Phạm Phan Nhật Lâm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0a2540;
+            --blue: #1a6eb5;
+            --blue-light: #3b9ede;
+            --accent: #e8a838;
+            --cream: #fafaf7;
+            --white: #ffffff;
+            --gray-50: #f8f9fc;
+            --gray-100: #eef0f5;
+            --gray-300: #c4c9d8;
+            --gray-500: #7a8399;
+            --gray-700: #3d4460;
+            --text: #1a1f36;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .header-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 32px; height: 72px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo-wrap { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 38px; height: 38px; object-fit: contain; }
+        .logo-text { font-size: 15px; font-weight: 600; color: var(--navy); }
+
+        nav { display: flex; align-items: center; gap: 36px; }
+        nav a {
+            font-size: 13px; font-weight: 500; color: var(--gray-500);
+            text-decoration: none; transition: color 0.2s; padding-bottom: 3px;
+        }
+        nav a:hover { color: var(--navy); }
+        nav a.active { color: var(--blue); border-bottom: 2px solid var(--blue); font-weight: 600; }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 440px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: var(--navy);
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600') center/cover no-repeat;
+            opacity: 0.15;
+        }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--navy) 0%, rgba(10,37,64,0.7) 60%, rgba(10,37,64,0.5) 100%);
+        }
+
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 1200px; margin: 0 auto;
+            padding: 64px 32px;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.7);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(32px, 4.5vw, 52px);
+            color: white;
+            line-height: 1.15;
+            max-width: 640px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title em { font-style: italic; color: var(--accent); }
+
+        .hero-sub {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            max-width: 520px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* MAIN */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 72px 32px 96px;
+        }
+
+        /* TOP GRID */
+        .top-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        /* PANELS */
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .panel-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--blue);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+
+        .panel-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--navy);
+        }
+
+        .panel-body {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.85;
+            text-align: justify;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .tag-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gray-50);
+            color: var(--gray-700);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+        }
+
+        /* GRATITUDE PANEL */
+        .gratitude-panel {
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+        }
+
+        .heart-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: #fff1f2;
+            color: #fb7185;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .gratitude-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .gratitude-quote {
+            font-size: 13px;
+            color: var(--gray-500);
+            font-style: italic;
+            line-height: 1.8;
+            text-align: justify;
+            font-weight: 300;
+            border-left: 3px solid var(--blue);
+            padding-left: 16px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .gratitude-note {
+            font-size: 12px;
+            color: var(--gray-500);
+            line-height: 1.7;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-50);
+            font-weight: 300;
+        }
+
+        /* SKILLS SECTION */
+        .skills-section {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 44px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skills-section::before {
+            content: '';
+            position: absolute; top: -80px; right: -80px;
+            width: 320px; height: 320px; border-radius: 50%;
+            background: rgba(59, 158, 222, 0.08);
+        }
+
+        .skills-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 36px;
+            position: relative; z-index: 1;
+        }
+
+        .skills-icon {
+            font-size: 22px;
+            color: #38bdf8;
+        }
+
+        .skills-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            position: relative; z-index: 1;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 28px 24px;
+            transition: all 0.25s;
+        }
+
+        .skill-card:hover {
+            background: rgba(255,255,255,0.09);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .skill-emoji {
+            font-size: 26px;
+            display: block;
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+
+        .skill-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 8px;
+        }
+
+        .skill-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer { background: var(--navy); }
+
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 28px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-logo {
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .footer-logo img { width: 24px; height: 24px; object-fit: contain; }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer-copy b { color: rgba(255,255,255,0.6); }
+
+        .footer-links a {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content { animation: fadeUp 0.5s ease both; }
+
+        @media (max-width: 900px) {
+            .top-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            nav { display: none; }
+            .main { padding: 48px 20px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .panel { padding: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <img src="Logo_HUET.svg.png" alt="VNU-UET" class="logo-img">
+                <span class="logo-text">Phạm Phan Nhật Lâm · 25021841</span>
+            </div>
+            <nav>
+                <a href="about.html">About me</a>
+                <a href="PhamPhanNhatLam.html">Projects</a>
+                <a href="#" class="active">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Final Reflection</div>
+            <h1 class="hero-title">
+                Reflecting on my<br><em>Digital & AI</em> Journey
+            </h1>
+            <p class="hero-sub">
+                A journey of transformation from digital curiosity to professional technological mastery within the VNU-UET ecosystem.
+            </p>
+        </div>
+    </section>
+
+    <main class="main">
+
+        <!-- TOP GRID -->
+        <div class="top-grid">
+
+            <!-- MAIN REFLECTION -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon">📰</div>
+                    <div class="panel-title">The Journey's End</div>
+                </div>
+                <p class="panel-body">
+                    Sau khi thực hiện dự án này, tôi là một sinh viên cảm thấy bản thân mình đã có thể làm chủ việc sử dụng công nghệ số và trí tuệ nhân tạo cũng như ứng dụng nó vào những nhiệm vụ trong đời sống và học tập. Các công cụ AI không chỉ là những phần mềm vô tri, nó còn là những trợ thủ đắc lực và là người bạn luôn sẵn sàng giúp đỡ tôi những lúc khó khăn trong quá trình học tập. Tuy nhiên, cũng sau học phần này, tôi nhận ra rằng bản thân không nên dựa dẫm quá mức vào trí tuệ nhân tạo, chỉ nên coi nó là một công cụ gợi ý, giúp đỡ mà thôi; phải luôn giữ vững tinh thần liêm chính học thuật trong môi trường số.
+                </p>
+                <div class="tag-row">
+                    <span class="tag">🛡️ Academic Integrity</span>
+                    <span class="tag">🤖 AI Mastery</span>
+                </div>
+            </div>
+
+            <!-- GRATITUDE -->
+            <div class="gratitude-panel">
+                <div class="heart-icon">💗</div>
+                <div class="gratitude-title">Growth & Gratitude</div>
+                <p class="gratitude-quote">
+                    "Ban đầu, khi mới nghe về dự án portfolio, em thật sự cảm thấy rất mơ hồ vì bản thân chưa được nghe đến khái niệm này bao giờ và cũng không biết phải thực hiện như thế nào; tuy nhiên nhờ có sự giúp đỡ tận tình từ thầy cô mà bản thân em đã tự tin hơn rất nhiều để thực hiện dự án này theo đúng ý mình muốn. Em chân thành cảm ơn thầy cô!"
+                </p>
+                <p class="gratitude-note">
+                    Em cũng cảm ơn các thầy cô đã luôn tận tâm giúp đỡ, hỗ trợ sinh viên chúng em trong học phần này — một học phần mới mà chúng em là những người trải nghiệm đầu tiên.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- SKILLS ACQUIRED -->
+        <div class="skills-section">
+            <div class="skills-header">
+                <span class="skills-icon">🏅</span>
+                <span class="skills-title">Skills Acquired</span>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-emoji">💻</span>
+                    <div class="skill-name">Digital Operations</div>
+                    <p class="skill-desc">Advanced proficiency in digital tools and AI platforms.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-emoji">💡</span>
+                    <div class="skill-name">Problem Solving</div>
+                    <p class="skill-desc">Critical thinking and situational resolution skills.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-emoji">📢</span>
+                    <div class="skill-name">Presentation</div>
+                    <p class="skill-desc">Effective communication of complex technological concepts.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="skill-emoji">👥</span>
+                    <div class="skill-name">Teamwork</div>
+                    <p class="skill-desc">Collaborative project management in digital spaces.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="Logo_HUET.svg.png" alt="UET">
+                <span class="footer-copy"><b>VNU-UET Portfolio</b> · Tòa E1, 144 Xuân Thủy, Hà Nội · © 2024</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
